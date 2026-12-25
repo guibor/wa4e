@@ -1,0 +1,279 @@
+{
+  "me": { "phone": "447700900000", "name": "Sam" },
+  "contacts": [
+    { "jid": "447700900101@s.whatsapp.net", "name": "Ada Fenwick" },
+    { "jid": "447700900102@s.whatsapp.net", "name": "Bram Okafor" },
+    { "jid": "447700900103@s.whatsapp.net", "name": "Cleo Marsh" },
+    { "jid": "447700900104@s.whatsapp.net", "name": "Dev Patel-Ruiz" },
+    { "jid": "447700900105@s.whatsapp.net", "name": "Elin Ward" },
+    { "jid": "447700900106@s.whatsapp.net", "name": "Fitz Horne" },
+    { "jid": "447700900107@s.whatsapp.net", "name": "Gus Albright" },
+    { "jid": "447700900108@s.whatsapp.net", "name": "Hana Iqbal" },
+    { "jid": "447700900109@s.whatsapp.net", "name": "Iris Novak" },
+    { "jid": "447700900110@s.whatsapp.net", "name": "Parcelly" }
+  ],
+  "groups": [
+    { "jid": "120363400000000001@g.us", "name": "Boulder Wednesdays" },
+    { "jid": "120363400000000002@g.us", "name": "Five-a-side Fridays" },
+    { "jid": "120363400000000003@g.us", "name": "Allotment Society" },
+    { "jid": "120363400000000004@g.us", "name": "Book Club" }
+  ],
+  "events": [
+    {
+      "type": "archive",
+      "note": "Archived on the phone before pairing. History sends the chat without the flag, and the app state full sync that says it is archived lands first, before history has stored the chat.",
+      "chat": "120363400000000004@g.us",
+      "archived": true,
+      "full_sync": true,
+      "at": "-30h"
+    },
+    {
+      "type": "history",
+      "note": "First history chunk after pairing: everyday chats with unread counts from the phone. #34: in Boulder Wednesdays, my reply to a document (no text to quote) and a reply to a message older than the stored history (only the copy in the reply). #43: a photo or video sent in HD arrives twice, the phone shows it once. #44: a poll in the newest format. #46: Cleo adds Hana and a stranger and shares recent history with them. The notice has no text, only who it went to and when the history starts; the phone names the stranger by number. Elin is a saved contact, but her conversation arrives named by her number; the chat must still show her contact name. #59: Iris is a saved contact whose conversation arrives named by her number with the middle digits hidden, as the phone sends for some contacts; the chat must still show her contact name. #63: in Harbour Swimmers, Hana shares a link long enough to wrap inside its bubble.",
+      "progress": 35,
+      "delay_ms": 600,
+      "conversations": [
+        {
+          "jid": "447700900101@s.whatsapp.net",
+          "unread": 2,
+          "messages": [
+            { "id": "ADA01", "from": "me", "text": "Are we still on for Saturday?", "at": "-27h" },
+            { "id": "ADA02", "text": "Yes! Meet at the café at 10", "at": "-26h30m" },
+            { "id": "ADA03", "text": "Bring the rope, mine is retired", "reply_to": "ADA01", "at": "-26h" }
+          ]
+        },
+        {
+          "jid": "120363400000000001@g.us",
+          "name": "Boulder Wednesdays",
+          "unread": 3,
+          "messages": [
+            { "id": "BW01", "from": "447700900102@s.whatsapp.net", "text": "Wall reset this week, new blues in the cave", "at": "-30h" },
+            { "id": "BW02", "from": "447700900103@s.whatsapp.net", "media": "image", "caption": "The new overhang", "at": "-29h" },
+            { "id": "BW10", "from": "447700900104@s.whatsapp.net", "media": "document", "filename": "route-plan.pdf", "at": "-29h30m" },
+            { "id": "BW11", "from": "me", "text": "Looks good, I'll take the cave", "reply_to": "BW10", "at": "-29h15m" },
+            { "id": "BW12", "from": "447700900102@s.whatsapp.net", "text": "Count me in", "reply_to": "BW00", "quoted_text": "Who's helping with the reset on Sunday?", "quoted_from": "447700900104@s.whatsapp.net", "at": "-29h10m" },
+            { "id": "BW03", "from": "me", "text": "I'm in, 7pm?", "at": "-28h" },
+            { "id": "BW04", "from": "447700900104@s.whatsapp.net", "text": "7 works", "at": "-3h" },
+            { "id": "BW05", "from": "447700900102@s.whatsapp.net", "media": "voice", "at": "-2h50m" },
+            { "id": "BW06", "from": "447700900103@s.whatsapp.net", "text": "Bring chalk, the shop is out", "at": "-2h40m" },
+            { "id": "BW14", "from": "447700900103@s.whatsapp.net", "media": "image", "caption": "Found some at the market", "at": "-2h35m" },
+            { "id": "BW15", "from": "447700900103@s.whatsapp.net", "media": "image", "caption": "Found some at the market", "hd_of": "BW14", "at": "-2h35m" },
+            { "id": "BW18", "from": "447700900103@s.whatsapp.net", "media": "video", "caption": "The new wall", "at": "-2h34m" },
+            { "id": "BW19", "from": "447700900103@s.whatsapp.net", "media": "video", "caption": "The new wall", "hd_of": "BW18", "at": "-2h34m" },
+            { "id": "BW16", "from": "447700900102@s.whatsapp.net", "poll": "Pub after?", "at": "-2h20m" },
+            { "id": "BW17", "from": "447700900103@s.whatsapp.net", "history_notice": { "to": ["447700900108@s.whatsapp.net", "447700900199@s.whatsapp.net"], "since": "-2h40m" }, "at": "-2h15m" }
+          ]
+        },
+        {
+          "jid": "447700900105@s.whatsapp.net",
+          "name": "+447700900105",
+          "messages": [
+            { "id": "ELIN01", "text": "Sent you the train times", "at": "-50h" },
+            { "id": "ELIN02", "text": "", "media": "document", "filename": "timetable.pdf", "at": "-50h" },
+            { "id": "ELIN03", "from": "me", "text": "Perfect, thank you", "at": "-49h" }
+          ]
+        },
+        {
+          "jid": "447700900109@s.whatsapp.net",
+          "name": "+44∙∙∙∙∙∙∙∙09",
+          "messages": [
+            { "id": "IRIS01", "text": "Are you still selling the bike rack?", "at": "-3h30m" },
+            { "id": "IRIS02", "from": "me", "text": "Yes, come by on Saturday", "at": "-3h20m" }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "history",
+      "note": "#30: the phone archived these groups. They should sit under Archived, out of the list and the unread count.",
+      "progress": 70,
+      "delay_ms": 600,
+      "conversations": [
+        {
+          "jid": "120363400000000002@g.us",
+          "name": "Five-a-side Fridays",
+          "unread": 39,
+          "archived": true,
+          "messages": [
+            { "id": "FAS01", "from": "447700900106@s.whatsapp.net", "text": "Who's in this week?", "at": "-6h" },
+            { "id": "FAS02", "from": "447700900107@s.whatsapp.net", "text": "In", "at": "-5h" },
+            { "id": "FAS03", "from": "447700900106@s.whatsapp.net", "text": "Need two more", "at": "-1h" }
+          ]
+        },
+        {
+          "jid": "120363400000000003@g.us",
+          "name": "Allotment Society",
+          "unread": 12,
+          "archived": true,
+          "messages": [
+            { "id": "ALS01", "from": "447700900107@s.whatsapp.net", "text": "Water butts are being delivered Thursday", "at": "-20h" }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "history",
+      "note": "Last history chunk: chats with nothing unread, and one marked unread by hand on the phone.",
+      "progress": 100,
+      "delay_ms": 600,
+      "conversations": [
+        {
+          "jid": "120363400000000007@g.us",
+          "messages": [
+            { "id": "NG01", "from": "447700900107@s.whatsapp.net", "text": "Made a group for the van share, didn't bother with a name", "at": "-4h" }
+          ]
+        },
+        {
+          "jid": "120363400000000006@g.us",
+          "messages": [
+            { "id": "HS01", "from": "447700900107@s.whatsapp.net", "text": "Water's 11 degrees, still going in", "at": "-6h" },
+            { "id": "HS02", "from": "447700900108@s.whatsapp.net", "text": "Tide times for the weekend: https://tides.example.com/harbour/north-beach/forecast?from=saturday&days=2&units=metric. Low tide is the best time to go in.", "at": "-5h50m" }
+          ]
+        },
+        {
+          "jid": "120363400000000005@g.us",
+          "messages": [
+            { "id": "RW01", "from": "447700900105@s.whatsapp.net", "text": "Saturday's walk is on, meet at the car park", "at": "-5h" }
+          ]
+        },
+        {
+          "jid": "447700900102@s.whatsapp.net",
+          "marked_unread": true,
+          "messages": [
+            { "id": "BRAM01", "text": "Job interview went well, they offered January", "at": "-9h" }
+          ]
+        },
+        {
+          "jid": "120363400000000004@g.us",
+          "name": "Book Club",
+          "messages": [
+            { "id": "BC01", "from": "447700900103@s.whatsapp.net", "text": "Next pick: anything under 300 pages please", "at": "-75h" },
+            { "id": "BC02", "from": "me", "text": "Seconded", "at": "-74h" }
+          ]
+        },
+        {
+          "jid": "447700900103@s.whatsapp.net",
+          "messages": [
+            { "id": "CLEO01", "from": "me", "text": "Happy birthday!", "at": "-100h" },
+            { "id": "CLEO02", "text": "Thank you 🎉", "at": "-99h" },
+            { "id": "CLEO03", "media": "sticker", "at": "-99h" }
+          ]
+        },
+        {
+          "jid": "447700900104@s.whatsapp.net",
+          "messages": [
+            { "id": "DEV01", "text": "Can you look at my bike this weekend?", "at": "-14h" }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "group_info",
+      "note": "#39: a group created without a subject. The server answers with members and an empty name; the phone names it after the members other than me, \"Ada, Bram & Gus\".",
+      "chat": "120363400000000007@g.us",
+      "members": ["447700900107@s.whatsapp.net", "me", "447700900101@s.whatsapp.net", "447700900102@s.whatsapp.net"]
+    },
+    {
+      "type": "group_info",
+      "note": "Harbour Swimmers: like Ridge Walkers, but asking for this one group keeps failing. Only the list of joined groups names it. Seen on a real account after the retry fix: the placeholder stayed.",
+      "chat": "120363400000000006@g.us",
+      "name": "Harbour Swimmers",
+      "joined_only": true
+    },
+    {
+      "type": "group_info",
+      "note": "Ridge Walkers: history sync sent this group without a name, and asking the server for it failed while history loaded. It answers from here on. The list should name the group once it does, not keep a placeholder.",
+      "chat": "120363400000000005@g.us",
+      "name": "Ridge Walkers"
+    },
+    {
+      "type": "mark_read",
+      "note": "#29: marked unread on the phone, delivered by an app state full sync (after pairing or a recovery) rather than a live patch. Should show as unread.",
+      "chat": "447700900104@s.whatsapp.net",
+      "read": false,
+      "full_sync": true,
+      "at": "-13h"
+    },
+    {
+      "type": "offline_preview",
+      "note": "Messages that arrived while the bridge was offline, replayed one by one.",
+      "messages": 4,
+      "delay_ms": 400
+    },
+    { "type": "message", "chat": "447700900101@s.whatsapp.net", "id": "ADA04", "text": "Also, the café opens at 9 now", "at": "-40m", "delay_ms": 400 },
+    { "type": "message", "chat": "120363400000000001@g.us", "id": "BW07", "from": "447700900104@s.whatsapp.net", "text": "Running 10 late", "at": "-30m", "delay_ms": 400 },
+    { "type": "message", "chat": "120363400000000002@g.us", "id": "FAS04", "from": "447700900107@s.whatsapp.net", "text": "Found two more, we're on", "at": "-20m", "delay_ms": 400 },
+    { "type": "message", "chat": "447700900106@s.whatsapp.net", "id": "FITZ01", "text": "Hey Sam, are you around later?", "push_name": "Fitz", "at": "-10m", "delay_ms": 400 },
+    { "type": "offline_done", "messages": 4 },
+    {
+      "type": "message",
+      "note": "#42: Dev edits the message he sent while we were offline. Group edits arrive encrypted with the original's secret. The original should show the new text, marked edited, and nothing new should appear.",
+      "chat": "120363400000000001@g.us", "id": "BW08", "from": "447700900104@s.whatsapp.net",
+      "edit_of": "BW07", "text": "Running 20 late, sorry", "delay_ms": 800
+    },
+    {
+      "type": "message",
+      "note": "#42: Ada corrects the opening time. Direct chat edits can arrive as a plain protocol message.",
+      "chat": "447700900101@s.whatsapp.net", "id": "ADA05",
+      "edit_of": "ADA04", "edit_kind": "plain", "text": "Also, the café opens at 8:30 now"
+    },
+    {
+      "type": "read_receipt",
+      "note": "Ada's chat read on the phone after the bridge connected.",
+      "chat": "447700900101@s.whatsapp.net",
+      "ids": ["ADA04"],
+      "delay_ms": 1500
+    },
+    {
+      "type": "archive",
+      "note": "Cleo's chat archived on the phone while the plugin is open. It should leave the list straight away.",
+      "chat": "447700900103@s.whatsapp.net",
+      "archived": true,
+      "delay_ms": 1500
+    },
+    {
+      "type": "group_change",
+      "note": "#41: Ada renames Ridge Walkers while the plugin is open. The list should show the new subject straight away, not after the next reconnect.",
+      "chat": "120363400000000005@g.us",
+      "from": "447700900101@s.whatsapp.net",
+      "subject": "Ridge & Fell Walkers",
+      "delay_ms": 1500
+    },
+    {
+      "type": "group_change",
+      "note": "#41: Gus adds Hana to the group without a subject. Its name follows the members, so it should become \"Ada, Bram, Gus & Hana\".",
+      "chat": "120363400000000007@g.us",
+      "from": "447700900107@s.whatsapp.net",
+      "join": ["447700900108@s.whatsapp.net"],
+      "delay_ms": 1500
+    },
+    {
+      "type": "joined_group",
+      "note": "#41: Cleo adds me to a new group, then says hello. The first message should arrive under the group's name, not a placeholder.",
+      "chat": "120363400000000008@g.us",
+      "from": "447700900103@s.whatsapp.net",
+      "name": "Quiz Night",
+      "members": ["447700900103@s.whatsapp.net", "me", "447700900104@s.whatsapp.net", "447700900108@s.whatsapp.net"],
+      "delay_ms": 1500
+    },
+    {
+      "type": "message",
+      "chat": "120363400000000008@g.us", "id": "QN01", "from": "447700900103@s.whatsapp.net",
+      "text": "Welcome! Thursday at 8, the Lamb",
+      "delay_ms": 400
+    },
+    {
+      "type": "message",
+      "note": "#68: a business sends a message only the phone may show, such as a one-time code. Linked devices get a stand-in, which should say so rather than show as unsupported.",
+      "chat": "447700900110@s.whatsapp.net", "id": "PCL01", "hidden": true,
+      "delay_ms": 1500
+    },
+    {
+      "type": "message",
+      "note": "#25: arrives late, so a recording can open Elin's chat and switch away from the terminal first. The phone would not read it until WhatsApp is back on screen, so it should stay unread until the terminal has focus again.",
+      "chat": "447700900105@s.whatsapp.net", "id": "ELIN04",
+      "text": "Are you still on for Saturday?",
+      "delay_ms": 60000
+    }
+  ]
+}

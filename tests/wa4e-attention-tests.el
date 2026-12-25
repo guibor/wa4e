@@ -1,0 +1,192 @@
+;;; wa4e-attention-tests.el --- Local attention and discussions -*- lexical-binding: t; -*-
+;; SPDX-License-Identifier: MIT
+
+;;; Code:
+(require 'ert)
+(require 'wa4e)
+
+(defmacro wa4e-test-with-attention (&rest body)
+  "Run BODY with synthetic, ephemeral state and no real bridge."
+  (declare (indent 0))
+  `(let ((wa4e-attention--entries (make-hash-table :test #'equal))
+         (wa4e-attention--needs (make-hash-table :test #'equal))
+         (wa4e-attention--profile 'demo) wa4e-attention--timer
+         (wa4e-attention--ticket 0) wa4e-attention-enabled
+         (wa4e-attention-version 0) wa4e-attention--error
+         wa4e--headers wa4e--chats wa4e--marks wa4e--selections
+         wa4e--reader wa4e--active-jid wa4e-bridge--process)
+     (cl-letf (((symbol-function 'wa4e-bridge-wacli-p) (lambda () "fixture"))
+               ((symbol-function 'wa4e-bridge-call) (lambda (&rest _) (ert-fail "Unexpected RPC"))))
+       (unwind-protect (progn ,@body) (wa4e-attention-stop)))))
+
+(ert-deftest wa4e-attention-keymaps-keep-normal-header-tab ()
+  (dolist (map (list wa4e-headers-mode-map wa4e-view-mode-map))
+    (should (eq (keymap-lookup map "a") #'wa4e-toggle-attention))
+    (should (eq (keymap-lookup map "W") #'wa4e-waiting-for)))
+  (should (eq (keymap-lookup wa4e-headers-mode-map "f") #'wa4e-attention-flag))
+  (should (eq (keymap-lookup wa4e-view-mode-map "f") #'wa4e-reader-headers-command))
+  (should (eq (keymap-lookup wa4e-view-mode-map "TAB") #'wa4e-toggle-thread))
+  (should (eq (keymap-lookup wa4e-headers-mode-map "TAB") #'wa4e-switch-pane)))
+
+(ert-deftest wa4e-attention-toggles-filtered-inbox-preserving-point-and-actions ()
+  (wa4e-test-with-attention
+    (with-temp-buffer
+      (wa4e-headers-mode)
+      (let* ((now (floor (float-time))) (wa4e--query "is:direct")
+             (wa4e--unread-only t)
+             (wa4e--chats (cl-loop for jid in '("caught" "due" "wait" "need" "hidden")
+                                   collect `((jid . ,jid) (last_ts . ,now)
+                                             (unread . ,(if (equal jid "hidden") 0 1))))))
+        (setq wa4e--headers (current-buffer))
+        (wa4e-attention--put wa4e-attention--entries "wait" 0 (secure-hash 'sha256 "sent")
+                             now (+ now 3600))
+        (wa4e--render-headers)
+        (should (wa4e--goto-chat "due"))
+        (wa4e-attention-flag)
+        (let ((plain (buffer-string)))
+          (cl-letf (((symbol-function 'wa4e-bridge-call)
+                     (lambda (method params ok &rest _)
+                       (should (equal method "attention.list"))
+                       (should (vectorp (alist-get 'chats params)))
+                       (funcall ok `(((jid . "need") (needs . ,now)))))))
+            (wa4e-toggle-attention)
+            (should (equal (alist-get 'jid (wa4e--row)) "due"))
+            (should (equal (mapcar #'cdr wa4e--section-counts)
+                           '("Needs a reply  1" "Waiting For  1" "Today  1" "Caught up  1")))
+            (should (= 4 (length wa4e--section-overlays)))
+            (should (= 4 (count-lines (point-min) (point-max))))
+            (should-not (wa4e--goto-chat "hidden"))
+            (goto-char (point-min))
+            (should (equal (alist-get 'jid (wa4e--row)) "need"))
+            (wa4e-toggle-selection)
+            (should (equal wa4e--selections '("need")))
+            (should (equal (alist-get 'jid (wa4e--row)) "wait"))
+            (should (get-text-property (point) 'wa4e-due))
+            (setq wa4e--selections nil)
+            (wa4e-toggle-attention)
+            (should-not wa4e--section-overlays)
+            (should-not (get-text-property (point) 'wa4e-due))
+            (should (equal (alist-get 'jid (wa4e--row)) "wait"))
+            (should (equal (buffer-string) plain))
+            (should (equal wa4e--query "is:direct"))
+            (should wa4e--unread-only)))))))
+
+(ert-deftest wa4e-attention-watched-question-persists-privately-and-resurfaces ()
+  (wa4e-test-with-attention
+    (let* ((dir (make-temp-file "wa4e-followup" t))
+           (file (expand-file-name "attention.json" dir))
+           (jid "synthetic-team") (id "synthetic-secret")
+           (question `((id . ,id) (chat_jid . ,jid) (from_me . t) (ts . 100)
+                       (text . "Sensitive question?")))
+           (wa4e--chats `(((jid . ,jid) (is_group . t))))
+           (wa4e-attention--profile file) reply)
+      (unwind-protect
+          (with-temp-buffer
+            (wa4e-view-mode)
+            (wa4e-reader-render (list question))
+            (cl-letf (((symbol-function 'read-char-choice) (lambda (&rest _) ?t))
+                      ((symbol-function 'wa4e-bridge-call)
+                       (lambda (_method params ok &rest _)
+                         (should (equal (aref (aref (alist-get 'chats params) 0) 2)
+                                        (secure-hash 'sha256 id)))
+                         (setq reply ok))))
+              (wa4e-waiting-for))
+            (should (= (file-modes file) #o600))
+            (with-temp-buffer
+              (insert-file-contents file)
+              (should-not (string-match-p "synthetic\\|Sensitive" (buffer-string))))
+            (clrhash wa4e-attention--entries)
+            (wa4e-attention--load file)
+            (should (timerp wa4e-attention--timer))
+            (should (cdr (assoc "Waiting For" (wa4e-attention-groups wa4e--chats))))
+            (let ((after (1+ (wa4e-attention-deadline jid))))
+              (cl-letf (((symbol-function 'float-time) (lambda (&rest _) after)))
+                (wa4e-attention--redraw)
+                (should-not wa4e-attention--timer)
+                (should (cdr (assoc "Today" (wa4e-attention-groups wa4e--chats))))))
+            (funcall reply `(((jid . ,jid) (answered . ,(secure-hash 'sha256 id)))))
+            (should-not (wa4e-attention-deadline jid))
+            (wa4e-attention--load file)
+            (should-not (wa4e-attention-deadline jid)))
+        (delete-directory dir t)))))
+
+(ert-deftest wa4e-attention-ignores-late-results-after-profile-change ()
+  (wa4e-test-with-attention
+    (let ((wa4e--chats `(((jid . "test") (last_ts . ,(floor (float-time)))))) reply)
+      (cl-letf (((symbol-function 'wa4e-bridge-call)
+                 (lambda (_method _params ok &rest _) (setq reply ok))))
+        (wa4e-toggle-attention)
+        (wa4e-attention-stop)
+        (funcall reply '(((jid . "test") (needs . 100))))
+        (should (zerop (hash-table-count wa4e-attention--needs)))))))
+
+(ert-deftest wa4e-attention-friday-uses-next-weekday-at-nine ()
+  (let ((thursday (encode-time 0 45 17 5 3 2026)))
+    (should (equal "2026-03-06 09:00"
+                   (format-time-string "%F %R" (wa4e-attention--date ?f thursday))))
+    (should (equal "2026-03-13 09:00"
+                   (format-time-string "%F %R" (wa4e-attention--date ?f
+                                                                    (encode-time 0 45 17 6 3 2026)))))))
+
+(ert-deftest wa4e-threads-tab-isolates-linked-replies-without-losing-point ()
+  (wa4e-test-with-attention
+    (with-temp-buffer
+      (wa4e-view-mode)
+      (let* ((wa4e--chat '((jid . "team") (is_group . t)))
+             (page (cl-loop for (id quote) in '(("a") ("unrelated") ("b" "a") ("c" "b")
+                                               ("d" "a") ("other" "unrelated"))
+                            collect `((id . ,id) (chat_jid . "team") (text . ,(concat "msg-" id))
+                                      (ts . 100) (quoted_id . ,quote)))))
+        (wa4e-reader-render page)
+        (wa4e-reader-goto-message "c")
+        (search-forward "msg-c")
+        (wa4e-toggle-thread)
+        (should (equal (mapcar #'car wa4e-reader--rows) '("d" "c" "b" "a")))
+        (should (looking-back "msg-c" (line-beginning-position)))
+        (should (equal (get-text-property (1- (point)) 'line-prefix) "      "))
+        (wa4e-reader--redraw)
+        (wa4e-reader-goto-message "d")
+        (should-error (wa4e-reader-next) :type 'user-error)
+        (wa4e-toggle-thread)
+        (should (equal (alist-get 'id (wa4e-reader-message)) "d"))
+        (should (= 6 (length wa4e-reader--rows)))
+        (wa4e-reader-goto-message "a")
+        (wa4e-toggle-thread)
+        (should (equal (mapcar #'car wa4e-reader--rows) '("d" "c" "b" "a")))
+        (wa4e-reader-render nil)
+        (should-not wa4e-threads--anchor)
+        (should-not wa4e-threads--page)))))
+
+(ert-deftest wa4e-threads-refresh-keeps-linked-arrivals-and-restores-all ()
+  (wa4e-test-with-attention
+    (with-temp-buffer
+      (wa4e-view-mode)
+      (let* ((wa4e--chat '((jid . "team") (is_group . t)))
+             (page '(((id . "a") (chat_jid . "team") (ts . 100) (quoted_id . "missing"))
+                     ((id . "b") (chat_jid . "team") (ts . 101) (quoted_id . "missing"))))
+             (latest (append page
+                             '(((id . "x") (chat_jid . "team") (ts . 102) (quoted_id . "other"))
+                               ((id . "c") (chat_jid . "team") (ts . 103) (quoted_id . "a"))))))
+        (wa4e-reader-render page)
+        (wa4e-toggle-thread)
+        (wa4e-reader-render latest 'refresh)
+        (should (equal (mapcar #'car wa4e-reader--rows) '("c" "b" "a")))
+        (should (equal (alist-get 'id (wa4e-reader-message)) "b"))
+        (wa4e-toggle-thread)
+        (should (equal (mapcar #'car wa4e-reader--rows) '("c" "x" "b" "a")))
+        (should (equal (alist-get 'id (wa4e-reader-message)) "b"))))))
+
+(ert-deftest wa4e-threads-tab-keeps-pane-switch-in-normal-conversations ()
+  (wa4e-test-with-attention
+    (with-temp-buffer
+      (wa4e-view-mode)
+      (let ((wa4e--chat '((jid . "team"))) switched)
+        (wa4e-reader-render '(((id . "a") (chat_jid . "team") (ts . 100) (text . "Yes")
+                               (quoted_id . "previous"))))
+        (cl-letf (((symbol-function 'wa4e-switch-pane) (lambda () (setq switched t))))
+          (wa4e-toggle-thread)
+          (should switched)
+          (should-not wa4e-threads--anchor))))))
+
+(provide 'wa4e-attention-tests)
+;;; wa4e-attention-tests.el ends here

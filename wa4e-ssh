@@ -1,0 +1,9 @@
+#!/bin/sh
+# Restricted OpenSSH entry point for a wa4e device key. SPDX-License-Identifier: MIT
+set -eu
+case "${SSH_ORIGINAL_COMMAND-}" in
+  hostname) exec /bin/hostname ;;
+  .local/bin/wa4e-server) exec /usr/bin/python3 -I "$HOME/.local/bin/wa4e-server" ;;
+  '.local/bin/wa4e-server --allow-writes') exec /usr/bin/python3 -I "$HOME/.local/bin/wa4e-server" --allow-writes ;;
+  *) echo 'This key is restricted to wa4e.' >&2; exit 1 ;;
+esac

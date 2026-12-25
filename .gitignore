@@ -1,0 +1,14 @@
+/bin/
+/dist/
+*.sqlite3*
+/.private/
+*.elc
+*.eln
+__pycache__/
+*.py[cod]
+*.db
+*.db-*
+*.log
+.DS_Store
+/wa4e-profile.json
+/.env
